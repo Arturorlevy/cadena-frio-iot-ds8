@@ -116,6 +116,13 @@ class ServicioGateway:
     def procesar_estado(self, dispositivo_id, estado):
         """Mantiene el dashboard igual al estado REAL del dispositivo."""
         self.db.actualizar_dispositivo(dispositivo_id, estado=estado)
+        # Si la Pico W se reinició durante una excursión, nunca llegará el
+        # evento de fin: el estado real (sin excursión) cierra la que quedó abierta.
+        if estado.get("excursion") is False:
+            cierre = self.db.cerrar_excursion(dispositivo_id, None)
+            if cierre:
+                log.info("Excursión #%s cerrada por el estado del dispositivo", cierre[0])
+                self._avisar(f"Fin de excursion #{cierre[0]} (duro {cierre[1]} s)")
         if not self.adafruit:
             return
         deseados = {feed: "ON" if estado.get(c) else "OFF"

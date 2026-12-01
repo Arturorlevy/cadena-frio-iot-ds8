@@ -97,7 +97,7 @@ sequenceDiagram
     participant H as HiveMQ
     participant P as Pico W
 
-    U->>A: toggle Cerradura = ABIERTA (OFF)
+    U->>A: toggle "Cerradura bloqueada" = NO (OFF)
     A->>G: Danvart/feeds/cf-cerradura = OFF
     G->>G: ¿es eco de una sincronización? No → es una orden
     G->>DB: INSERT INTO comandos (estado = 'pendiente') → id 7

@@ -35,7 +35,7 @@ Un *feed* es un canal de datos. El plan gratuito permite **10 feeds** y **30 dat
 | `cf-puerta` | estado | gateway (al cambiar) | Indicador: rojo = abierta |
 | `cf-nivel` | estado | gateway (al cambiar) | Texto: NORMAL / ADVERTENCIA / ALARMA |
 | `cf-compresor` | control | usuario ↔ gateway | Toggle ON/OFF |
-| `cf-cerradura` | control | usuario ↔ gateway | Toggle BLOQUEADA/ABIERTA |
+| `cf-cerradura` | control | usuario ↔ gateway | Toggle "Cerradura bloqueada" SI/NO |
 | `cf-modo` | control | usuario ↔ gateway | Toggle AUTO/MANUAL |
 | `cf-temp-max` | control | usuario ↔ gateway | Slider de 4 a 12 °C |
 | `cf-alertas` | texto | gateway | Bitácora (*stream*) de alertas, excursiones y comandos rechazados |
@@ -54,7 +54,7 @@ Un *feed* es un canal de datos. El plan gratuito permite **10 feeds** y **30 dat
 | **Indicator** "Puerta abierta" | `cf-puerta` | Rojo si = 1, verde si no |
 | **Toggle** "Modo" | `cf-modo` | On: `AUTO` · Off: `MANUAL` |
 | **Toggle** "Compresor" | `cf-compresor` | On: `ON` · Off: `OFF` |
-| **Toggle** "Cerradura" | `cf-cerradura` | Texto On: `BLOQUEADA` (valor ON) · Texto Off: `ABIERTA` (valor OFF) |
+| **Toggle** "Cerradura bloqueada" | `cf-cerradura` | Texto On: `SI` (valor ON) · Texto Off: `NO` (valor OFF) |
 | **Slider** "Temp. máxima permitida" | `cf-temp-max` | Mín 4, máx 12, paso 0.5 |
 | **Stream** "Alertas" | `cf-alertas` | Con hora |
 
@@ -77,5 +77,5 @@ Un *feed* es un canal de datos. El plan gratuito permite **10 feeds** y **30 dat
 2. En el log debe aparecer `Conectado a Adafruit IO`, y a los ~20 s se mueven los medidores.
 3. Ponga **Modo** en `MANUAL` y encienda el **Compresor**: el relé de Wokwi conmuta.
 4. Vuelva a `AUTO` e intente apagar el compresor. Se rechaza: aparece "Comando rechazado…" en Alertas y el toggle vuelve solo a su estado real.
-5. Suba el DHT22 a 12 °C: a los 10 s el Estado pasa a ALARMA, la Cerradura a BLOQUEADA y en Alertas aparece "EXCURSION #1… lote(s) en revision".
+5. Suba el DHT22 a 12 °C: a los 10 s el Estado pasa a ALARMA, "Cerradura bloqueada" pasa a SI y en Alertas aparece "EXCURSION #1… lote(s) en revision".
 6. `python -m gateway.consultas comandos` y `python -m gateway.consultas excursiones` muestran todo registrado en SQLite.

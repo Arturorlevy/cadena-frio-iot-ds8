@@ -226,7 +226,7 @@ Al final hay **material de apoyo** para todos: el dashboard bloque por bloque, e
 | **Puerta abierta** | Verde cerrada, rojo abierta | "Llega por la interrupción del sensor de puerta" |
 | **Modo** | AUTO / MANUAL | "En AUTO manda la Pico W; en MANUAL mandamos nosotros" |
 | **Compresor** | ON / OFF | "Solo obedece en MANUAL" |
-| **Cerradura** | BLOQUEADA / ABIERTA | "Durante una excursión no se puede abrir: cuarentena" |
+| **Cerradura bloqueada** | SI / NO | "Durante una excursión no se puede abrir: cuarentena" |
 | **Temp. máxima permitida** | Slider de 4 a 12 | "Cambia el límite superior de la excursión a distancia" |
 | **Alertas** | Bitácora con hora | "Excursiones, lotes en revisión, comandos rechazados, conexión" |
 
