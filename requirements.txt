@@ -1,0 +1,33 @@
+# ===========================================================================
+# Cadena de Frío Farmacéutica IoT - Desarrollo de Software VIII - Proyecto Final
+#
+# Integrantes que aportaron al desarrollo:
+#   - Estefanny Zambrano : Base de datos SQLite, registro de biológicos (lotes),
+#                          excursiones y consultas de históricos
+#                          (sql/, gateway/database.py, gateway/consultas.py)
+#   - Alberto Chen       : Arquitectura, diagramas, circuito Wokwi y
+#                          programación orientada a eventos (interrupciones
+#                          y temporizadores asíncronos)
+#                          (docs/arquitectura.md, diagram.json, event_bus.py,
+#                           temporizadores.py, main.py)
+#   - Edwin Moreno       : Sensores, actuadores y lógica de la cadena de frío
+#                          (sensores.py, actuadores.py, lcd_i2c.py,
+#                           controlador.py, config.py)
+#   - Arturo Rodríguez   : Comunicación MQTT, hora NTP, almacenamiento local
+#                          resiliente, gateway y nube Adafruit IO
+#                          (red.py, reloj.py, almacen_local.py, gateway/enlace_*.py,
+#                           gateway/servicio.py, herramientas/)
+#
+# Dependencias del GATEWAY (PC, Python 3.10+):
+#   pip install -r requirements.txt
+#
+# El DISPOSITIVO (Raspberry Pi Pico W en Wokwi) usa MicroPython y sus módulos
+# integrados: machine (Pin, ADC, PWM, I2C, Timer, RTC), dht, network, ntptime,
+# socket, ujson, os. El cliente MQTT umqtt.simple (micropython-lib, licencia
+# MIT) va incluido como dispositivo/umqtt_simple.py. No requieren instalación.
+# ===========================================================================
+
+paho-mqtt>=2.0,<3.0    # Cliente MQTT (HiveMQ y Adafruit IO)
+python-dotenv>=1.0     # Carga de credenciales desde .env
+
+# sqlite3, json, logging, argparse, csv, ssl, threading -> biblioteca estándar
