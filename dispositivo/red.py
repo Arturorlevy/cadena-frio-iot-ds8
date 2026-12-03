@@ -101,18 +101,24 @@ class ClienteMQTT:
         try:
             self._cliente.set_last_will(self.topico("conexion"), b"offline",
                                         retain=True, qos=1)
-            self._cliente.connect()
+            # timeout: si el broker no responde, no bloquear el programa para siempre
+            self._cliente.connect(timeout=10)
             self._cliente.publish(self.topico("conexion"), b"online",
                                   retain=True, qos=1)
             self._cliente.subscribe(self.topico("comandos"), qos=1)
+            self._cliente.sock.settimeout(None)
             self.conectado = True
             self._ultimo_ping = time.ticks_ms()
             print("[mqtt] conectado como", self.client_id)
             if self.al_conectar:
                 self.al_conectar()
-        except OSError as e:
+        except Exception as e:      # OSError (red/timeout) o rechazo del broker
             self.conectado = False
             print("[mqtt] error de conexion:", e)
+            try:
+                self._cliente.sock.close()
+            except Exception:
+                pass
         return self.conectado
 
     def simular_caida(self, caida):
